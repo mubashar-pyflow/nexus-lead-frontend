@@ -40,13 +40,13 @@ Create a `.env` file in the `frontend` folder:
 ```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-VITE_API_URL=http://localhost:3001/api
+VITE_APP_URL=http://localhost:3001
 ```
 
 Notes:
 
-- `VITE_API_URL` should point to backend `/api` base URL.
-- In production, set `VITE_API_URL` to your deployed backend URL, for example: `https://<your-fly-app>.fly.dev/api`.
+- `VITE_APP_URL` should point to backend domain (without `/api`), for example: `https://<your-backend-domain>`.
+- Optional: set `VITE_API_URL` only if you want to override full API path directly.
 
 ## 3) Run Locally
 
@@ -91,7 +91,7 @@ Set project root to `frontend` and add these environment variables in Vercel:
 ```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-VITE_API_URL=https://<your-fly-app>.fly.dev/api
+VITE_APP_URL=https://<your-backend-domain>
 ```
 
 Then deploy.
@@ -117,7 +117,8 @@ Set the same `VITE_*` environment variables in Netlify site settings.
 Frontend API client reads:
 
 ```text
-VITE_API_URL
+VITE_APP_URL (preferred)
+VITE_API_URL (optional override)
 ```
 
 If missing, it falls back to local backend:
