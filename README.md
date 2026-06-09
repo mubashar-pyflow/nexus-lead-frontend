@@ -1,17 +1,140 @@
-# React + Vite
+# Nexus Lead Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite frontend for the Nexus Lead application.
 
-Currently, two official plugins are available:
+This app provides the UI for:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- lead search and scraping workflows
+- website scan insights
+- contacts and history views
+- AI outreach generation
+- Supabase authentication flow
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite
+- React Router
+- Axios
+- Zustand
+- TanStack Query
+- Supabase JS
 
-## Expanding the ESLint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# nexus-lead-frontend
+- Node.js 18+
+- npm
+- A running backend API (local or deployed)
+- Supabase project
+
+## 1) Installation
+
+```bash
+npm install
+```
+
+## 2) Environment Variables
+
+Create a `.env` file in the `frontend` folder:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+VITE_API_URL=http://localhost:3001/api
+```
+
+Notes:
+
+- `VITE_API_URL` should point to backend `/api` base URL.
+- In production, set `VITE_API_URL` to your deployed backend URL, for example: `https://<your-fly-app>.fly.dev/api`.
+
+## 3) Run Locally
+
+```bash
+npm run dev
+```
+
+Vite dev server usually runs at:
+
+```text
+http://localhost:5173
+```
+
+## Build & Preview
+
+Build production assets:
+
+```bash
+npm run build
+```
+
+Preview local production build:
+
+```bash
+npm run preview
+```
+
+## Lint
+
+```bash
+npm run lint
+```
+
+## Deployment
+
+Recommended: deploy frontend to Vercel/Netlify and backend separately.
+
+### Vercel (recommended)
+
+Set project root to `frontend` and add these environment variables in Vercel:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+VITE_API_URL=https://<your-fly-app>.fly.dev/api
+```
+
+Then deploy.
+
+### Netlify
+
+Build command:
+
+```text
+npm run build
+```
+
+Publish directory:
+
+```text
+dist
+```
+
+Set the same `VITE_*` environment variables in Netlify site settings.
+
+## Backend Connection
+
+Frontend API client reads:
+
+```text
+VITE_API_URL
+```
+
+If missing, it falls back to local backend:
+
+```text
+http://localhost:3001/api
+```
+
+## Security Notes
+
+- Never commit `.env` files.
+- Keep only publishable values in frontend env (Supabase anon key is public-safe by design).
+- Do not put private service keys in frontend.
+
+## Quick Start (Full App)
+
+1. Start backend (`http://localhost:3001`).
+2. Set frontend `.env` with local backend URL.
+3. Start frontend (`http://localhost:5173`).
+4. Log in and use the app.
